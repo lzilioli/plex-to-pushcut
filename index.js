@@ -95,6 +95,13 @@ function main() {
       console.log(`payload.event: ${payload.event}, shortcutEventFilter: ${settings.shortcutEventFilter}`)
     }
 
+    // Plex also sends admin.* (e.g. the nightly database backup) and device.* events, which carry no Metadata.
+    if (!/^(media|library)\./.test(payload.event)) {
+      debug(`ignoring ${payload.event}: not a media or library event`);
+      res.sendStatus(200);
+      return;
+    }
+
     const playerName = (payload.Player || {}).title || 'n/a';
     console.log('player', playerName);
     const mediaType = payload.Metadata.type;
