@@ -4,12 +4,12 @@
   "private": true,
   "scripts": {},
   "dependencies": {
-    "axios": "^0.21.2",
-    "body-parser": "^1.16.0",
-    "debug": "^4.3.1",
-    "express": "^4.14.0",
+    "axios": "^1.21.0",
+    "body-parser": "^1.20.9",
+    "debug": "^4.4.3",
+    "express": "^4.22.3",
     "get-stream": "^5.2.0",
-    "lodash": "^4.17.21",
-    "multer": "^1.3.0"
+    "lodash": "^4.18.1",
+    "multer": "^2.5.0"
   }
 }
